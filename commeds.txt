@@ -1,0 +1,33 @@
+commends
+
+git clone https://<TOKEN>@<git-repo-url>
+
+docker build -t <your-dockerhub>/nodeapp .
+
+docker login
+
+docker push <repo>/nodeapp
+
+docker run -d -p 8082:3000 <repo>/nodeapp
+
+docker ps
+
+http://localhost:8082
+
+http://localhost:8081
+
+
+
+minikube start
+
+kubectl create deployment nodeapp --type=NodePort --port=3000
+
+minikube service nodeapp
+
+http://localhost:8082
+
+
+kubectl get pods
+
+kubctl get svc
+

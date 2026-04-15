@@ -1,0 +1,82 @@
+k8s
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nodeapp-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nodeapp
+  template:
+    metadata:
+      labels:
+        app: nodeapp
+    spec:
+      containers:
+      - name: nodeapp
+        image: <your-dockerhub-username>/nodeapp
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - name: node-storage
+          mountPath: /app/data   # inside container
+      volumes:
+      - name: node-storage
+        persistentVolumeClaim:
+          claimName: nodeapp-pvc
+		  
+		  
+		  
+		  pvc
+		  
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nodeapp-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 500Mi
+	  
+	  
+	  
+	  
+pv
+
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nodeapp-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /mnt/data
+	
+	
+svc
+
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodeapp-service
+spec:
+  type: NodePort
+  selector:
+    app: nodeapp
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30007
+	  
+	  
+	  kubectl port-forward service/nodeapp-service 8082:3000
